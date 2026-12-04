@@ -13,6 +13,8 @@ OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ELIGIBLE_VISITS = 25000
 MAX_PICKS = 10
+VIRAL_DRIFT = 1.06
+NORMAL_DRIFT = 0.985
 
 
 def load_model():
@@ -100,9 +102,9 @@ def shortlist_length(drift):
     Extra wrong picks cost points, so a quiet week gets three picks and a normal week five; a
     week where nothing broke out looks like the quietest kind and cannot be told apart.
     """
-    if drift >= 1.06:
+    if drift >= VIRAL_DRIFT:
         return MAX_PICKS
-    if drift >= 0.985:
+    if drift >= NORMAL_DRIFT:
         return 5
     return 3
 
